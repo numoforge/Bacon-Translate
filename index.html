@@ -8,9 +8,8 @@
 <meta name="description" content="Fast, clean translation powered by Google Translate. History stays on your device.">
 <meta name="color-scheme" content="light dark">
 <meta name="referrer" content="no-referrer">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A5%93%3C/text%3E%3C/svg%3E">
 <script>try{var t=JSON.parse(localStorage.getItem("bacon.prefs.v1")||"{}").theme;if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/styles.css?v=3">
 </head>
 <body>
 <header class="topbar">
@@ -54,7 +53,7 @@
   <div class="image-row">
     <button id="imageBtn" class="image-btn" type="button">📷 Translate image</button>
     <input id="imageFile" class="visually-hidden" type="file" accept="image/*" aria-label="Choose a photo to translate">
-    <div id="imagePreview" class="image-preview"><img id="imageThumb" alt="Photo you chose"><span id="imageStatus" class="image-status" role="status" aria-live="polite"></span></div>
+    <div id="imagePreview" class="image-preview"><img id="imageThumb" alt="Photo you chose" hidden><span id="imageStatus" class="image-status" role="status" aria-live="polite"></span></div>
   </div>
 
   <div class="controls">
