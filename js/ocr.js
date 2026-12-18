@@ -47,7 +47,7 @@ file.addEventListener("change", async () => {
   if (!f) return;
   if (!f.type.startsWith("image/")) return setStatus("That file is not an image. Please choose a photo.");
   const url = URL.createObjectURL(f);
-  img.src = url; preview.classList.add("show");
+  img.src = url; img.hidden = false; preview.classList.add("show");
   btn.disabled = true;
   setStatus("Reading text from your photo…", true);
   try {
