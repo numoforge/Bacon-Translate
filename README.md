@@ -1,4 +1,6 @@
-# 🥓 Bacon Translate
+# Bacon Translate
+
+<p align="center"><img src="assets/logo.svg" alt="Bacon Translate logo" width="120"></p>
 
 **A lightweight, responsive multilingual translator for the web.**
 
@@ -25,6 +27,7 @@ Bacon Translate is a static web application that helps you translate text with a
 - Local translation history (up to 50 entries), with controls to disable saving, delete individual entries, or clear all history
 - Light, dark, and system theme options
 - Responsive layout, loading feedback, and actionable error messages
+- Image translation: pick a photo and its text is read on your device (OCR) and translated
 
 ## Try it
 

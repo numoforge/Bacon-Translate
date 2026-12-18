@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bacon Translate</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 <meta name="description" content="Fast, clean translation powered by Google Translate. History stays on your device.">
 <meta name="color-scheme" content="light dark">
 <meta name="referrer" content="no-referrer">
@@ -13,7 +14,7 @@
 </head>
 <body>
 <header class="topbar">
-  <div class="brand"><span class="logo" aria-hidden="true">🥓</span><h1>Bacon Translate</h1></div>
+  <div class="brand"><img class="logo" src="assets/logo.svg" alt="" width="40" height="40"><h1>Bacon Translate</h1></div>
   <div class="actions">
     <button id="historyBtn" class="ghost" type="button">History</button>
     <button id="themeBtn" class="ghost" type="button"></button>
@@ -50,6 +51,12 @@
     </section>
   </div>
 
+  <div class="image-row">
+    <button id="imageBtn" class="image-btn" type="button">📷 Translate image</button>
+    <input id="imageFile" class="visually-hidden" type="file" accept="image/*" aria-label="Choose a photo to translate">
+    <div id="imagePreview" class="image-preview"><img id="imageThumb" alt="Photo you chose"><span id="imageStatus" class="image-status" role="status" aria-live="polite"></span></div>
+  </div>
+
   <div class="controls">
     <button id="translateBtn" class="primary" type="button" disabled>Translate</button>
     <label class="switch"><input type="checkbox" id="instant"><span>Instant translation</span></label>
@@ -57,7 +64,7 @@
 
   <div id="status" class="status" role="alert" hidden></div>
 
-  <p class="privacy-note">Text you translate is sent to Google Translate. We run no server and store nothing about you. <button id="privacyBtn" class="link" type="button">Privacy details</button></p>
+  <p class="privacy-note">Photos are read on your device; only the extracted text is sent to Google Translate, like typed text. We run no server and store nothing about you. <button id="privacyBtn" class="link" type="button">Privacy details</button></p>
 </main>
 
 <footer class="foot">Bacon Translate is an independent open-source project, not affiliated with Google. <a href="https://github.com/numoforge/Bacon-Translate" target="_blank" rel="noopener">Source</a></footer>
@@ -85,5 +92,6 @@
 </div></dialog>
 
 <script type="module" src="js/app.js"></script>
+<script type="module" src="js/ocr.js"></script>
 </body>
 </html>
