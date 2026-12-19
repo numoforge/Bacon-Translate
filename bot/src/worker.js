@@ -220,6 +220,27 @@ const HELP =
   `• Photos are not supported — send text instead.\n\n` +
   "Your messages are not stored. Only your language choice is remembered.";
 
+// "Russian", "bahasa Rusia", "to Japanese", "translate to Korean" -> code
+const LANG_ALIASES = {
+  english: "en", inggris: "en", indonesian: "id", indonesia: "id",
+  russian: "ru", rusia: "ru", japanese: "ja", jepang: "ja",
+  korean: "ko", korea: "ko", chinese: "zh-CN", mandarin: "zh-CN", cina: "zh-CN",
+  arabic: "ar", arab: "ar", spanish: "es", spanyol: "es",
+  french: "fr", prancis: "fr", german: "de", jerman: "de",
+  italian: "it", italia: "it", portuguese: "pt", portugis: "pt",
+  dutch: "nl", belanda: "nl", hindi: "hi", thai: "th",
+  vietnamese: "vi", vietnam: "vi", turkish: "tr", turki: "tr",
+  malay: "ms", melayu: "ms", javanese: "jw", jawa: "jw",
+  sundanese: "su", sunda: "su",
+};
+function matchLanguageName(text) {
+  const t = text.toLowerCase().replace(/[.!?]+$/, "").trim();
+  const m = t.match(/^(?:translate\s+)?(?:to\s+|ke\s+|bahasa\s+)?([a-z]+)$/);
+  if (!m) return null;
+  const code = LANG_ALIASES[m[1]];
+  return code && isSupported(code) ? code : null;
+}
+
 async function handleMessage(env, msg) {
   const chatId = msg.chat.id;
   const userId = msg.from?.id;
@@ -262,6 +283,15 @@ async function handleMessage(env, msg) {
   }
   if (command.startsWith("/")) {
     await send(env, chatId, "Unknown command. Try /help.");
+    return;
+  }
+
+  const named = matchLanguageName(text);
+  if (named) {
+    const saved = await setTargetLang(env, userId, named);
+    await send(env, chatId,
+      `✅ Target language: ${languageName(named)} (${named}). Send me any text!` +
+      (saved ? "" : "\n(Note: preferences aren't stored yet, so English stays the default.)"));
     return;
   }
 
@@ -345,8 +375,14 @@ export default {
           secret_token: env.WEBHOOK_SECRET,
           allowed_updates: ["message", "callback_query", "inline_query"],
         });
+        const commands = await tg(env, "setMyCommands", { commands: [
+          { command: "start", description: "Start and pick target language" },
+          { command: "lang", description: "Pick target language" },
+          { command: "to", description: "Set target language, e.g. /to ja" },
+          { command: "help", description: "How to use Bacon Translate" },
+        ]});
         const me = await tg(env, "getMe", {});
-        return Response.json({ webhook: hook, bot: me.result?.username || null });
+        return Response.json({ webhook: hook, commands, bot: me.result?.username || null });
       }
       return new Response("🥓 Bacon Translate bot is running.", { status: 200 });
     }
