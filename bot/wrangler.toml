@@ -1,0 +1,15 @@
+name = "bacon-translate-bot"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# Secrets are NOT stored here. Set them with:
+#   wrangler secret put BOT_TOKEN
+#   wrangler secret put WEBHOOK_SECRET
+#
+# Optional: remember each user's target language in KV.
+# Create the namespace, then uncomment and fill in the id:
+#   wrangler kv namespace create PREFS
+# [[kv_namespaces]]
+# binding = "PREFS"
+# id = "<namespace-id>"
