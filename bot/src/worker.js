@@ -337,6 +337,17 @@ export async function handleUpdate(env, update) {
 export default {
   async fetch(request, env, ctx) {
     if (request.method === "GET") {
+      const url = new URL(request.url);
+      if (url.pathname === "/setup" && env.BOT_TOKEN && env.WEBHOOK_SECRET &&
+          url.searchParams.get("key") === env.WEBHOOK_SECRET) {
+        const hook = await tg(env, "setWebhook", {
+          url: url.origin + "/",
+          secret_token: env.WEBHOOK_SECRET,
+          allowed_updates: ["message", "callback_query", "inline_query"],
+        });
+        const me = await tg(env, "getMe", {});
+        return Response.json({ webhook: hook, bot: me.result?.username || null });
+      }
       return new Response("🥓 Bacon Translate bot is running.", { status: 200 });
     }
     if (request.method !== "POST") return new Response("Method not allowed", { status: 405 });
