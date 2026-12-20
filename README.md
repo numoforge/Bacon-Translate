@@ -2,15 +2,19 @@
 
 <p align="center"><img src="assets/logo.svg" alt="Bacon Translate logo" width="120"></p>
 
-**A lightweight, responsive multilingual translator for the web.**
+**A lightweight, responsive multilingual translator for the web and Android.**
 
-Bacon Translate is a static web application that helps you translate text with automatic source-language detection, searchable language selectors, translation history, and a simple interface. It is hosted on GitHub Pages and does not require an account, application backend, or API key.
+Bacon Translate helps you translate text and photos with automatic source-language detection, searchable language selectors, translation history, and a simple interface. The web app is hosted on GitHub Pages, and the Android app is a tiny privacy-first wrapper around the same interface. Neither requires an account, application backend, or API key. No ads, no analytics, no tracking.
 
 <p align="center">
   <a href="https://numoforge.github.io/Bacon-Translate/"><strong>🌐 Open Bacon Translate</strong></a>
   ·
+  <a href="https://github.com/numoforge/Bacon-Translate/releases/latest"><strong>⬇️ Download the Android app</strong></a>
+  ·
   <a href="https://github.com/numoforge/Bacon-Translate/issues">Report a problem</a>
 </p>
+
+<p align="center"><img src="screenshots/android-app.png" alt="Bacon Translate interface on a phone-sized screen" width="320"></p>
 
 > **Important:** The app currently uses Google's unofficial, undocumented, keyless web translation endpoint. It is not the official Google Cloud Translation API and is not guaranteed to remain available. Read [Privacy](docs/PRIVACY.md) and [Known limitations](#translation-service-and-limitations) before using it for sensitive or important content.
 
@@ -32,6 +36,16 @@ Bacon Translate is a static web application that helps you translate text with a
 ## Try it
 
 Visit **[Bacon Translate](https://numoforge.github.io/Bacon-Translate/)**. Enter text, choose the target language, and either leave instant translation enabled or use the Translate button.
+
+## Android app
+
+The Android app (`id.bacontranslate.app`, version 1.0.0) is a small native wrapper that loads the live Bacon Translate website full-screen, so it always shows the latest version. It was tested by the maintainer on a real device.
+
+- **Requirements:** Android 8.0 (API 26) or newer, and an internet connection to load the page and translate.
+- **Install:** download the APK from [GitHub Releases](https://github.com/numoforge/Bacon-Translate/releases/latest) and open it on your phone. Android may ask you to allow installs from your browser or file manager.
+- **Permissions:** only `INTERNET`. No storage, camera, microphone, location, or contacts permission; picking a photo for image translation uses the system photo picker.
+- **Privacy:** no analytics, ads, crash reporting, Firebase, or account. History stays in local storage on your device, and photos are read on your device. The honest limit is the same as the website: the text you translate is sent to Google Translate's web endpoint, because that is the translation engine.
+- **Source and build notes:** see [`android/`](android/README.md).
 
 ## How it works
 
@@ -129,6 +143,8 @@ The public site is [https://numoforge.github.io/Bacon-Translate/](https://numofo
 │   ├── ARCHITECTURE.md        # Application design and request flow
 │   ├── DEVELOPMENT.md         # Local development and deployment
 │   └── PRIVACY.md             # Data handling and privacy notes
+├── android/                   # Android app (native WebView wrapper)
+├── screenshots/               # Interface screenshot
 ├── CONTRIBUTING.md
 ├── LICENSE
 ├── package.json
@@ -142,6 +158,12 @@ Bug reports, documentation improvements, and focused pull requests are welcome. 
 ## License
 
 This project is distributed under the [MIT License](LICENSE).
+
+Third-party components and services:
+
+- **Tesseract.js** (loaded from a CDN only when image translation is first used) performs OCR on your device; it is distributed by its authors under the Apache License 2.0.
+- **Google Translate** provides the translation itself through its unofficial web endpoint, as described above. Bacon Translate is not affiliated with or endorsed by Google.
+- The Android app's only runtime dependency is the Kotlin standard library.
 
 ---
 

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Charcoal base matching the website, so there is no white flash
+         while the page loads. Coral-amber accent, never purple. -->
+    <style name="Theme.BaconTranslate" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#0A0A0C</item>
+        <item name="android:statusBarColor">#0A0A0C</item>
+        <item name="android:navigationBarColor">#0A0A0C</item>
+        <item name="android:colorAccent">#FF7A59</item>
+    </style>
+</resources>
