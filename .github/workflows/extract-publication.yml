@@ -1,0 +1,48 @@
+name: Extract Bacon Translate publication package
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Extract package and commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          zip="bacon-translate-publication.zip"
+          workflow=".github/workflows/extract-publication.yml"
+          test -f "$zip"
+          unzip -Z1 "$zip" | grep -v '/$' > /tmp/files.txt
+          count="$(wc -l < /tmp/files.txt | tr -d ' ')"
+          echo "Files in package: $count"
+          cat /tmp/files.txt
+          test "$count" = "28"
+          if grep -Eq '(^/|(^|/)\.\.(/|$)|\.(jks|keystore|p12|pfx)$|(^|/)local\.properties$)' /tmp/files.txt; then
+            echo "Unsafe or forbidden path in package" >&2
+            exit 1
+          fi
+          unzip -o "$zip"
+          rm "$zip" "$workflow"
+          while IFS= read -r f; do
+            test -f "$f"
+            git add -f -- "$f"
+          done < /tmp/files.txt
+          git add -u -- "$zip" "$workflow"
+          echo "Staged changes:"
+          git diff --cached --name-status
+          if git diff --cached --name-only --diff-filter=M | grep -vx 'README.md' | grep -q .; then
+            echo "Unexpected modification of an existing file" >&2
+            exit 1
+          fi
+          deleted="$(git diff --cached --name-only --diff-filter=D | sort)"
+          expected="$(printf '%s\n%s\n' "$workflow" "$zip" | sort)"
+          test "$deleted" = "$expected"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Add Bacon Translate Android app and v1.0.0 release materials"
+          git push origin HEAD:main
