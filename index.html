@@ -9,66 +9,60 @@
 <meta name="color-scheme" content="light dark">
 <meta name="referrer" content="no-referrer">
 <script>try{var t=JSON.parse(localStorage.getItem("bacon.prefs.v1")||"{}").theme;if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="css/styles.css?v=5">
+<link rel="stylesheet" href="css/styles.css?v=6">
 </head>
 <body>
 <header class="topbar">
-  <div class="brand"><img class="logo" src="assets/logo.svg" alt="" width="40" height="40"><div class="brand-text"><h1>Bacon Translate</h1><p>Fast, private translation</p></div></div>
+  <div class="brand"><img class="logo" src="assets/logo.svg" alt="" width="36" height="36"><div class="brand-text"><h1>Bacon Translate</h1><p>Private translation</p></div></div>
   <div class="actions">
-    <button id="historyBtn" class="circle-btn" type="button" aria-label="History" title="History">↺</button>
-    <button id="themeBtn" class="circle-btn" type="button"></button>
+    <button id="historyBtn" class="icon-btn" type="button" aria-label="History" title="History">↺</button>
+    <button id="themeBtn" class="icon-btn" type="button"></button>
   </div>
 </header>
 
 <main class="wrap">
-  <div class="eyebrow-row"><p class="eyebrow"><span class="wave-mark" aria-hidden="true">∿</span> Translate</p><p class="private-mark"><span aria-hidden="true">✓</span> Private</p></div>
-  <h2 class="headline">Clear words,<br> any <em>language.</em></h2>
-  <div class="langbar">
-    <button id="srcBtn" class="lang-btn" type="button" aria-haspopup="dialog"><small>From</small><span id="srcName"></span></button>
+  <div class="langbar" role="group" aria-label="Languages">
+    <button id="srcBtn" class="lang-btn" type="button" aria-haspopup="dialog"><small>Source</small><span id="srcName"></span></button>
     <button id="swapBtn" class="swap" type="button" aria-label="Swap languages" title="Swap languages">⇄</button>
-    <button id="tgtBtn" class="lang-btn" type="button" aria-haspopup="dialog"><small>To</small><span id="tgtName"></span></button>
+    <button id="tgtBtn" class="lang-btn" type="button" aria-haspopup="dialog"><small>Target</small><span id="tgtName"></span></button>
   </div>
 
-  <div class="editor">
-    <section class="panel" aria-labelledby="inLabel">
-      <div class="panel-head">
-        <h2 id="inLabel"></h2>
-        <span id="counter"></span>
-      </div>
-      <textarea id="input" dir="auto" placeholder="Type or paste text to translate" aria-label="Text to translate" spellcheck="false" autocomplete="off"></textarea>
-      <div class="panel-foot tools">
-        <button id="pasteBtn" class="chip" type="button">Paste</button>
-        <button id="clearBtn" class="chip" type="button">✕ Clear</button>
-      </div>
-    </section>
-    <svg class="wave-divider" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 L0 3 Q 12 0 25 2.4 T 50 2.4 T 75 2.4 T 100 3 L100 6 Z"/></svg>
+  <section class="card input-card" aria-labelledby="inLabel">
+    <div class="card-head">
+      <h2 id="inLabel"></h2>
+      <span id="counter"></span>
+    </div>
+    <textarea id="input" dir="auto" placeholder="Type or paste text to translate" aria-label="Text to translate" spellcheck="false" autocomplete="off"></textarea>
+    <div class="card-foot">
+      <button id="pasteBtn" class="chip" type="button">Paste</button>
+      <button id="clearBtn" class="chip" type="button">Clear</button>
+      <button id="imageBtn" class="chip chip-accent" type="button">▣ Image</button>
+    </div>
+    <div class="image-row">
+      <input id="imageFile" class="visually-hidden" type="file" accept="image/*" aria-label="Choose a photo to translate">
+      <div id="imagePreview" class="image-preview"><img id="imageThumb" alt="Photo you chose" hidden><span id="imageStatus" class="image-status" role="status" aria-live="polite"></span></div>
+    </div>
+  </section>
 
-    <section class="panel out" aria-labelledby="outLabel">
-      <div class="panel-head">
-        <h2 id="outLabel">Translation</h2>
-        <span id="engineNote">Google Translate</span>
-      </div>
-      <div id="output" dir="auto" class="output" data-placeholder="Translation appears here" aria-live="polite"></div>
-      <div class="panel-foot tools"><button id="copyBtn" class="chip" type="button" disabled>Copy</button></div>
-    </section>
-  </div>
-
-  <div class="dock">
-    <button id="imageBtn" class="image-btn" type="button">Image</button>
-    <button id="translateBtn" class="primary" type="button" disabled>Translate</button>
-  </div>
-  <div class="image-row">
-    <input id="imageFile" class="visually-hidden" type="file" accept="image/*" aria-label="Choose a photo to translate">
-    <div id="imagePreview" class="image-preview"><img id="imageThumb" alt="Photo you chose" hidden><span id="imageStatus" class="image-status" role="status" aria-live="polite"></span></div>
-  </div>
-
-  <div class="controls">
-    <label class="switch"><input type="checkbox" id="instant"><span>Instant translation</span></label>
-  </div>
+  <section class="card result-card" aria-labelledby="outLabel">
+    <div class="card-head">
+      <h2 id="outLabel">Translation</h2>
+      <span id="engineNote">Google Translate</span>
+    </div>
+    <div id="output" dir="auto" class="output" data-placeholder="Your translation will appear here" aria-live="polite"></div>
+    <div class="card-foot">
+      <button id="copyBtn" class="chip" type="button" disabled>Copy</button>
+    </div>
+  </section>
 
   <div id="status" class="status" role="alert" hidden></div>
 
-  <p class="privacy-note">Photos are read on your device; only the extracted text is sent to Google Translate, like typed text. We run no server and store nothing about you. <button id="privacyBtn" class="link" type="button">Privacy details</button></p>
+  <div class="action-bar">
+    <label class="switch"><input type="checkbox" id="instant"><span>Instant</span></label>
+    <button id="translateBtn" class="primary" type="button" disabled>Translate</button>
+  </div>
+
+  <p class="privacy-note"><span aria-hidden="true">✓</span> Private by design — photos are read on your device; only text is sent to Google Translate. <button id="privacyBtn" class="link" type="button">Privacy details</button></p>
 </main>
 
 <footer class="foot">Bacon Translate is an independent open-source project, not affiliated with Google. <a href="https://github.com/numoforge/Bacon-Translate" target="_blank" rel="noopener">Source</a></footer>
