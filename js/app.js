@@ -187,7 +187,7 @@ el.input.addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && e.
 el.translateBtn.onclick = () => run(true);
 el.srcBtn.onclick = () => choose("src");
 el.tgtBtn.onclick = () => choose("tgt");
-el.swapBtn.onclick = swap;
+el.swapBtn.onclick = () => { el.swapBtn.classList.toggle("swapping"); swap(); };
 el.clearBtn.onclick = () => { el.input.value = ""; reset(); renderCounter(); el.input.focus(); };
 el.pasteBtn.onclick = async () => {
   try { const t = await navigator.clipboard.readText(); if (!t) return showStatus("The clipboard is empty."); el.input.value = t; onInput(); el.input.focus(); }
