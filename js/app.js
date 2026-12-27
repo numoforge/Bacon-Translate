@@ -25,7 +25,7 @@ let debounceT, histT;
 
 function applyTheme() {
   document.documentElement.dataset.theme = state.theme;
-  const label = { system: "◐ Auto", light: "☀ Light", dark: "☾ Dark" }[state.theme];
+  const label = { system: "◐", light: "☀", dark: "☾" }[state.theme];
   el.themeBtn.textContent = label; el.themeBtn.setAttribute("aria-label", "Theme: " + state.theme + " (click to change)");
 }
 function renderLangs() {
@@ -38,6 +38,7 @@ function renderCounter() {
   const n = count(el.input.value);
   el.counter.textContent = `${n.toLocaleString()} / ${MAX_CHARS.toLocaleString()}`;
   el.counter.classList.toggle("over", n > MAX_CHARS);
+  document.body.classList.toggle("long-text", n > 120);
   el.translateBtn.disabled = !el.input.value.trim() || el.translateBtn.classList.contains("busy");
 }
 function showStatus(msg, retry) {
